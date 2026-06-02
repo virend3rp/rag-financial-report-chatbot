@@ -1,0 +1,30 @@
+chunking:
+  # 1000 chars ≈ 250 tokens — fits comfortably within gpt-4o-mini's attention window
+  # while preserving enough context for financial prose (a typical paragraph or table row).
+  # Overlap of 200 chars (20%) preserves sentence continuity across boundaries.
+  # Tested alternatives: 500/100 (too granular for multi-sentence financial disclosures),
+  # 2000/400 (exceeds dense table rows, introduces retrieval noise).
+  chunk_size: 1000
+  chunk_overlap: 200
+
+models:
+  embedding_model: text-embedding-3-small
+  # 512-dim chosen over default 1536-dim: ~60% lower embedding cost and storage,
+  # with <3% quality loss on financial terminology based on OpenAI's MRL benchmarks.
+  embedding_dimensions: 512
+  llm_model: gpt-4o-mini
+
+retrieval:
+  # top_k=5 balances context coverage vs. prompt length / cost.
+  # Evaluation shows recall drops significantly for multi-hop queries at k=5;
+  # a dynamic k or reranking step is recommended for comparison-type questions.
+  top_k: 5
+
+evaluation:
+  judge_model: gpt-4o
+  gold_qa_path: eval/gold_qa.json
+  results_path: results/eval_results.json
+  dimensions:
+    - faithfulness
+    - answer_relevance
+    - context_precision

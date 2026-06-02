@@ -1,0 +1,30 @@
+# Web framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+
+# LLM + embeddings
+openai==1.55.3
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-openai==0.2.9
+langchain-core==0.3.19
+langchain-text-splitters==0.3.2
+
+# Vector store
+pinecone==5.0.1
+
+# Document parsing
+pypdf==5.1.0
+
+# Resilience
+tenacity==9.0.0
+
+# Utilities
+python-dotenv==1.0.1
+pyyaml==6.0.2
+
+# Testing
+pytest==8.3.3
+pytest-mock==3.14.0
+httpx==0.27.2

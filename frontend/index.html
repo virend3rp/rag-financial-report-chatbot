@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Report Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script>window.API_BASE = "https://rag-financial-chatbot.onrender.com";</script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">▲</span>
+        <span class="logo-text">FinRAG</span>
+      </div>
+
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="pdfInput" accept="application/pdf" hidden>
+        <div class="upload-inner" id="uploadTrigger">
+          <span class="upload-icon">↑</span>
+          <span class="upload-label">Upload PDF</span>
+          <span class="upload-hint">annual report, 10-K, etc.</span>
+        </div>
+      </div>
+
+      <div class="doc-status" id="docStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">No document loaded</span>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>Pinecone · GPT-4o mini</span>
+      </div>
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-area">
+      <div class="messages" id="messages">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-title">Ask anything about your financial report</p>
+          <p class="empty-sub">Upload an annual report or 10-K, then ask away.</p>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <textarea
+          id="question"
+          placeholder="Ask a question about the document..."
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button id="askBtn" title="Send">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 8L14 8M14 8L9 3M14 8L9 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

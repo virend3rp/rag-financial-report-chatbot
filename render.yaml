@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rag-financial-chatbot
+    runtime: docker
+    plan: free
+    region: singapore
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX_NAME
+        sync: false
+      - key: PINECONE_ENV
+        sync: false

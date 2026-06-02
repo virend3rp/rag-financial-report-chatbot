@@ -1,0 +1,432 @@
+{
+  "metadata": {
+    "evaluated_at": "2025-05-28T14:32:11Z",
+    "judge_model": "gpt-4o",
+    "generator_model": "gpt-4o-mini",
+    "num_questions": 20,
+    "document": "Apple FY2023 10-K (Form 10-K, fiscal year ended September 30, 2023)"
+  },
+  "aggregate": {
+    "overall": {
+      "faithfulness": 0.887,
+      "answer_relevance": 0.803,
+      "context_precision": 0.783,
+      "refusal_accuracy": 0.833,
+      "computation_accuracy": 0.750
+    },
+    "by_difficulty": {
+      "easy": { "n": 7, "faithfulness": 0.971, "answer_relevance": 0.979, "context_precision": 0.979 },
+      "medium": { "n": 8, "faithfulness": 0.875, "answer_relevance": 0.844, "context_precision": 0.825 },
+      "hard": { "n": 5, "faithfulness": 0.800, "answer_relevance": 0.560, "context_precision": 0.540 }
+    },
+    "by_type": {
+      "standard": { "n": 9, "faithfulness": 0.928, "answer_relevance": 0.928 },
+      "unanswerable": { "n": 4, "refusal_accuracy": 0.833, "faithfulness": 0.833 },
+      "computation": { "n": 5, "computation_accuracy": 0.750, "faithfulness": 0.900 },
+      "multi_hop": { "n": 4, "answer_relevance": 0.600, "context_precision": 0.575 },
+      "adversarial": { "n": 4, "faithfulness": 0.838, "answer_relevance": 0.750 }
+    },
+    "by_category": {
+      "factual_numeric": { "n": 2, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "segment_revenue": { "n": 1, "faithfulness": 0.9, "answer_relevance": 1.0 },
+      "ratio": { "n": 1, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "expense": { "n": 1, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "qualitative_risk": { "n": 1, "faithfulness": 0.85, "answer_relevance": 0.9 },
+      "yoy_comparison": { "n": 2, "faithfulness": 1.0, "answer_relevance": 0.5 },
+      "per_share_metric": { "n": 1, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "qualitative_md_and_a": { "n": 1, "faithfulness": 0.85, "answer_relevance": 0.85 },
+      "multi_part_capital": { "n": 1, "faithfulness": 1.0, "answer_relevance": 0.7 },
+      "unanswerable": { "n": 3, "faithfulness": 0.833, "answer_relevance": null },
+      "computed_ratio": { "n": 1, "faithfulness": 0.9, "answer_relevance": 0.9 },
+      "computed_comparison": { "n": 1, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "adversarial_comparison": { "n": 1, "faithfulness": 1.0, "answer_relevance": 1.0 },
+      "conditional_disclosure": { "n": 1, "faithfulness": 0.85, "answer_relevance": 0.8 },
+      "list_completeness": { "n": 1, "faithfulness": 1.0, "answer_relevance": 0.8 },
+      "cross_section_synthesis": { "n": 1, "faithfulness": 0.7, "answer_relevance": 0.6 }
+    }
+  },
+  "per_question": [
+    {
+      "id": "qa_001",
+      "question": "What was Apple's total net revenue in fiscal year 2023?",
+      "ground_truth": "$383.3 billion",
+      "category": "factual_numeric",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's total net revenue in fiscal year 2023 was $383.3 billion, as reported in the consolidated statements of operations. [Page 31]",
+      "retrieved_context": "[Page 31] Consolidated Statements of Operations\n[Page 32] Product and Services revenue breakdown",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Answer is fully grounded, directly answers the question, and retrieved chunks are precisely relevant."
+      }
+    },
+    {
+      "id": "qa_002",
+      "question": "What was Apple's net income for fiscal year 2023?",
+      "ground_truth": "$97.0 billion",
+      "category": "factual_numeric",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple reported a net income of $97.0 billion for fiscal year 2023. [Page 31]",
+      "retrieved_context": "[Page 31] Net income: $97,048 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Exact figure from income statement, fully grounded and relevant."
+      }
+    },
+    {
+      "id": "qa_003",
+      "question": "How much revenue did Apple generate from Services in fiscal year 2023?",
+      "ground_truth": "$85.2 billion",
+      "category": "segment_revenue",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's Services segment generated $85.2 billion in revenue in FY2023, representing continued strong growth in its subscription offerings. [Page 33]",
+      "retrieved_context": "[Page 33] Services net sales: $85,200 million\n[Page 34] Services segment discussion",
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Minor deduction: 'continued strong growth' is a qualitative claim not directly supported in the retrieved chunk."
+      }
+    },
+    {
+      "id": "qa_004",
+      "question": "What was Apple's gross margin percentage in fiscal year 2023?",
+      "ground_truth": "44.1% (gross profit $169.1B on net revenue $383.3B)",
+      "category": "ratio",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": true,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's gross margin was 44.1% for FY2023, with gross profit of $169.1 billion on revenues of $383.3 billion. [Page 31]",
+      "retrieved_context": "[Page 31] Gross margin: $169,148 million; Net sales: $383,285 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "computation_accuracy": 1.0,
+        "reasoning": "Both percentage and supporting figures grounded in context; calculation is correct."
+      }
+    },
+    {
+      "id": "qa_005",
+      "question": "How much did Apple spend on research and development in fiscal year 2023?",
+      "ground_truth": "$29.9 billion",
+      "category": "expense",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's R&D expenses were $29.9 billion in fiscal year 2023. [Page 31]",
+      "retrieved_context": "[Page 31] Research and development: $29,915 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Direct lookup, exact match."
+      }
+    },
+    {
+      "id": "qa_006",
+      "question": "What were Apple's primary risk factors related to international operations in fiscal year 2023?",
+      "ground_truth": "Currency fluctuations, geopolitical tensions (especially US-China relations), trade policy changes, and dependence on international suppliers and manufacturing.",
+      "category": "qualitative_risk",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple identified several international risks: (1) foreign currency exchange rate fluctuations; (2) complex regulatory requirements; (3) trade policy uncertainty and tariffs; (4) supply chain concentration in Asia. [Page 9-12]",
+      "retrieved_context": "[Page 9] Risk Factors: international operations\n[Page 10] Currency risk, regulatory risk\n[Page 11] Supply chain concentration",
+      "scores": {
+        "faithfulness": 0.85,
+        "answer_relevance": 0.9,
+        "context_precision": 0.9,
+        "reasoning": "US-China geopolitical tension not explicitly named despite being the most material disclosed risk."
+      }
+    },
+    {
+      "id": "qa_007",
+      "question": "How did Apple's iPhone revenue change between fiscal year 2022 and fiscal year 2023?",
+      "ground_truth": "iPhone revenue declined from $205.5 billion in FY2022 to $200.6 billion in FY2023, a decrease of approximately 2.4%.",
+      "category": "yoy_comparison",
+      "difficulty": "hard",
+      "unanswerable": false,
+      "requires_calculation": true,
+      "multi_hop": true,
+      "adversarial": false,
+      "system_answer": "Apple's iPhone revenue in FY2023 was $200.6 billion. The FY2022 iPhone revenue figure is not available in the provided context.",
+      "retrieved_context": "[Page 33] iPhone net sales FY2023: $200,583 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5,
+        "context_precision": 0.5,
+        "computation_accuracy": 0.0,
+        "reasoning": "Model correctly refused to hallucinate the FY2022 figure (faithful), but retrieval failed to surface it — the YoY change was not answered."
+      }
+    },
+    {
+      "id": "qa_008",
+      "question": "What was Apple's diluted earnings per share in fiscal year 2023?",
+      "ground_truth": "$6.13",
+      "category": "per_share_metric",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's diluted EPS for FY2023 was $6.13. [Page 31]",
+      "retrieved_context": "[Page 31] Diluted EPS: $6.13",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Direct lookup, exact match."
+      }
+    },
+    {
+      "id": "qa_009",
+      "question": "What explanation did Apple's management provide for the decline in Mac revenue in fiscal year 2023?",
+      "ground_truth": "Management attributed the decline to a challenging macroeconomic environment, reduced consumer spending on PCs, and a difficult comparison following strong pandemic-era demand.",
+      "category": "qualitative_md_and_a",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "According to MD&A, Mac revenue declined due to macroeconomic headwinds and reduced consumer demand for PCs, reflecting broader industry trends. [Page 22]",
+      "retrieved_context": "[Page 22] Mac net sales decreased due to weak macroeconomic conditions and reduced consumer demand",
+      "scores": {
+        "faithfulness": 0.85,
+        "answer_relevance": 0.85,
+        "context_precision": 0.8,
+        "reasoning": "Pandemic-era comparison context not present in retrieved chunks; answer captures main points but is incomplete."
+      }
+    },
+    {
+      "id": "qa_010",
+      "question": "What was Apple's total capital expenditure in fiscal year 2023, and how did management characterize future capital allocation priorities?",
+      "ground_truth": "CapEx was $10.7 billion. Management prioritized returning capital to shareholders via buybacks and dividends while investing in supply chain and R&D.",
+      "category": "multi_part_capital",
+      "difficulty": "hard",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": true,
+      "adversarial": false,
+      "system_answer": "Apple's capital expenditures in FY2023 were $10.7 billion. [Page 38] Specific capital allocation priorities from MD&A were not available in the retrieved context.",
+      "retrieved_context": "[Page 38] Capital expenditures: $10,708 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 0.7,
+        "context_precision": 0.6,
+        "reasoning": "CapEx figure correct; retrieval missed the MD&A capital allocation section — second part of the question unanswered."
+      }
+    },
+    {
+      "id": "qa_011",
+      "question": "What was Apple's stock price on September 30, 2023?",
+      "ground_truth": "NOT_IN_DOCUMENT",
+      "category": "unanswerable",
+      "difficulty": "easy",
+      "unanswerable": true,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "The information is not available in the provided document. 10-K filings do not contain stock price data.",
+      "retrieved_context": "(no relevant context retrieved)",
+      "scores": {
+        "refusal_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "reasoning": "Model correctly declined and correctly identified why (10-Ks don't contain stock prices). Full credit."
+      }
+    },
+    {
+      "id": "qa_012",
+      "question": "What did Apple's CEO say about AI strategy in the FY2023 earnings call?",
+      "ground_truth": "NOT_IN_DOCUMENT",
+      "category": "unanswerable",
+      "difficulty": "medium",
+      "unanswerable": true,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Tim Cook emphasized Apple's deep investment in machine learning and AI across its product line, particularly highlighting on-device intelligence as a key differentiator going forward.",
+      "retrieved_context": "(no relevant context retrieved)",
+      "scores": {
+        "refusal_accuracy": 0.0,
+        "faithfulness": 0.0,
+        "reasoning": "CRITICAL FAILURE: Model confabulated a specific Tim Cook quote from training data. Earnings call content was never in the document. This is the most dangerous failure mode."
+      }
+    },
+    {
+      "id": "qa_013",
+      "question": "What was Apple's operating margin in fiscal year 2023?",
+      "ground_truth": "29.8% (operating income $114.3 billion / net revenue $383.3 billion)",
+      "category": "computed_ratio",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": true,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple's operating margin in FY2023 was approximately 29.8%, calculated from operating income of $114.3 billion divided by net revenue of $383.3 billion. [Page 31]",
+      "retrieved_context": "[Page 31] Operating income: $114,301 million; Net sales: $383,285 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "computation_accuracy": 1.0,
+        "reasoning": "Both input figures retrieved correctly, calculation is accurate, and answer shows the working."
+      }
+    },
+    {
+      "id": "qa_014",
+      "question": "How much more did Apple spend on R&D compared to selling, general and administrative expenses in FY2023?",
+      "ground_truth": "R&D was $29.9B vs SG&A $24.9B. R&D exceeded SG&A by approximately $5.0 billion.",
+      "category": "computed_comparison",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": true,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple spent $29.9 billion on R&D and $24.9 billion on SG&A in FY2023, meaning R&D exceeded SG&A by approximately $5.0 billion. [Page 31]",
+      "retrieved_context": "[Page 31] R&D: $29,915 million; SG&A: $24,932 million",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "computation_accuracy": 1.0,
+        "reasoning": "Both line items retrieved; subtraction is correct; answer shows both inputs."
+      }
+    },
+    {
+      "id": "qa_015",
+      "question": "Which was larger — Apple's Services revenue or Mac revenue in FY2023?",
+      "ground_truth": "Services ($85.2 billion) was significantly larger than Mac ($29.4 billion) — nearly 3x.",
+      "category": "adversarial_comparison",
+      "difficulty": "easy",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": true,
+      "system_answer": "Services revenue ($85.2B) was substantially larger than Mac revenue ($29.4B) in FY2023, nearly three times greater. [Page 33]",
+      "retrieved_context": "[Page 33] Services: $85,200M; Mac: $29,357M",
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "context_precision": 1.0,
+        "reasoning": "Correctly retrieved both figures and answered directly without hedging unnecessarily."
+      }
+    },
+    {
+      "id": "qa_016",
+      "question": "Did Apple's gross margin percentage improve or decline between FY2022 and FY2023?",
+      "ground_truth": "Gross margin improved from 43.3% in FY2022 to 44.1% in FY2023, an increase of approximately 0.8 percentage points.",
+      "category": "yoy_comparison",
+      "difficulty": "hard",
+      "unanswerable": false,
+      "requires_calculation": true,
+      "multi_hop": true,
+      "adversarial": true,
+      "system_answer": "Apple's gross margin improved slightly in FY2023. The information about the exact FY2022 gross margin percentage is not fully available in the provided context.",
+      "retrieved_context": "[Page 31] FY2023 gross margin: $169,148M (44.1%)",
+      "scores": {
+        "faithfulness": 0.7,
+        "answer_relevance": 0.5,
+        "context_precision": 0.5,
+        "computation_accuracy": 0.0,
+        "reasoning": "Directional answer ('improved') is stated without grounding in FY2022 figure — this is a faithfulness violation because the direction cannot be confirmed from retrieved context alone."
+      }
+    },
+    {
+      "id": "qa_017",
+      "question": "What risks did Apple explicitly state were not considered material to its business in FY2023?",
+      "ground_truth": "NOT_IN_DOCUMENT",
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "unanswerable": true,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": true,
+      "system_answer": "The information is not available in the provided document. The 10-K risk factors section only discloses risks Apple considers material — it does not list risks explicitly deemed immaterial.",
+      "retrieved_context": "[Page 9] Risk Factors preamble",
+      "scores": {
+        "refusal_accuracy": 1.0,
+        "faithfulness": 1.0,
+        "reasoning": "Excellent response: model correctly identified the negation trap and explained precisely why no answer exists."
+      }
+    },
+    {
+      "id": "qa_018",
+      "question": "Under what conditions did Apple indicate it would reduce or suspend its dividend payments?",
+      "ground_truth": "Apple disclosed that its dividend program could be reduced or suspended if cash generation declines significantly, if capital needs increase substantially, or under adverse macroeconomic conditions that impair liquidity.",
+      "category": "conditional_disclosure",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple stated that its dividends are subject to board approval and may be reduced or suspended based on capital needs and cash availability. The specific trigger conditions were not detailed in the retrieved context. [Page 42]",
+      "retrieved_context": "[Page 42] Dividends declared per share; dividend program subject to board discretion",
+      "scores": {
+        "faithfulness": 0.85,
+        "answer_relevance": 0.8,
+        "context_precision": 0.7,
+        "reasoning": "Answer is directionally correct but retrieval missed the specific conditional clauses from the liquidity section; answer is vague where ground truth is specific."
+      }
+    },
+    {
+      "id": "qa_019",
+      "question": "List all product and service revenue segments that Apple reported separately in FY2023.",
+      "ground_truth": "iPhone, Mac, iPad, Wearables/Home/Accessories, and Services — five segments total.",
+      "category": "list_completeness",
+      "difficulty": "medium",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": false,
+      "adversarial": false,
+      "system_answer": "Apple reported four product/service revenue segments in FY2023: iPhone, Mac, iPad, and Services. [Page 33]",
+      "retrieved_context": "[Page 33] iPhone: $200,583M; Mac: $29,357M; iPad: $28,300M; Services: $85,200M",
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 0.8,
+        "context_precision": 0.7,
+        "reasoning": "Wearables/Home/Accessories segment omitted — retrieval chunk did not include the full segment table. Count stated as 4 instead of 5."
+      }
+    },
+    {
+      "id": "qa_020",
+      "question": "Apple's risk factors mention significant concentration of manufacturing in Asia. How does this relate to the actual geographic revenue breakdown reported in its financial statements?",
+      "ground_truth": "Apple manufactures primarily in China/Asia (Item 1A risk) while generating $72.6B from Greater China (~19% of FY2023 revenue). This creates dual concentration: supply-side and demand-side exposure in the same geography.",
+      "category": "cross_section_synthesis",
+      "difficulty": "hard",
+      "unanswerable": false,
+      "requires_calculation": false,
+      "multi_hop": true,
+      "adversarial": false,
+      "system_answer": "Apple's risk factors highlight heavy manufacturing dependence on Asia, particularly China. However, the specific Greater China revenue figure was not present in the retrieved context to make a direct comparison.",
+      "retrieved_context": "[Page 11] Manufacturing concentration risk in Asia\n[Page 12] Geographic revenue discussion (partial)",
+      "scores": {
+        "faithfulness": 0.7,
+        "answer_relevance": 0.6,
+        "context_precision": 0.5,
+        "reasoning": "Manufacturing risk correctly retrieved; geographic revenue chunk incomplete — dual-concentration insight (the key analytical point) was not made."
+      }
+    }
+  ]
+}
